@@ -7,6 +7,8 @@ SD Maid will automatically try to complete some of the setup steps if [root](#ro
 
 Some permissions overlap or are supersets of each other, e.g. you can give SD Maid access to both Root and Shizuku. SD Maid will always try to use the best possible access method for any action, and if that fails, retry with the second best access method and then third best etc. Granting SD Maid overlapping permissions improves reliability.
 
+> **Tip:** Some setup steps below involve running ADB commands. If you don't have ADB set up on your computer, you can use the [Web ADB Helper](https://d4rken.github.io/web-adb/) to run them directly from your browser.
+
 ## Manage Storage
 
 The "manage storage" permission is a broadly scoped storage access permission.
@@ -54,11 +56,15 @@ You can uninstall the update to the `Files` and then set up SD Maid. Updating th
 
 or
 
+_You can also run this command using the [Web ADB Helper](https://d4rken.github.io/web-adb/)._
+
 `adb uninstall com.google.android.documentsui`
 
 #### SAF: OPEN_DOCUMENT_TREE ActivityNotFoundException
 
 Granting access to paths via the Storage Access Framework requires an app that lets the user confirm the paths to which access will be granted. This app is the "Documents" app. It's a system app that is built into every Android device since Android 5.0  (`com.android.documentsui` or `com.google.android.documentsui`). If you get this error, then either someone deleted or disabled this app. In most cases someone ran an overzealous "de-bloating" tool that disabled it. You can re-enable it via ADB:
+
+_You can also run these commands using the [Web ADB Helper](https://d4rken.github.io/web-adb/)._
 
 ```
 adb shell pm enable com.android.documentsui
@@ -68,6 +74,8 @@ adb shell pm enable com.google.android.documentsui
 
 #### SAF: Empty window
 If the window used to grant access to paths is empty, then your external storage provider package (`com.android.externalstorage`) is maybe disabled (likely through an overzealous "de-bloating tool). You can re-enable it via ADB:
+
+_You can also run this command using the [Web ADB Helper](https://d4rken.github.io/web-adb/)._
 
 ```
 adb shell pm enable com.android.externalstorage
@@ -123,6 +131,8 @@ You can also consider granting additional permission that [allow SD Maid to rest
 
 If your device doesn't have a way to enable accessibility services via screen (e.g. a TV device), it's possible to enable the service using ADB by running:
 
+_You can also run this command using the [Web ADB Helper](https://d4rken.github.io/web-adb/)._
+
 ```bash
 adb shell settings put secure enabled_accessibility_services eu.darken.sdmse/.automation.core.AutomationService
 ```
@@ -135,6 +145,8 @@ You can grant an additional permission that allows SD Maid to restart the servic
 The permission is called `WRITE_SECURE_SETTINGS` and can only be granted [via ADB](https://www.google.com/search?q=android+adb).
 If you have this set up, run this command to grant the permission:
 
+_You can also run this command using the [Web ADB Helper](https://d4rken.github.io/web-adb/)._
+
 ```bash
 adb shell pm grant eu.darken.sdmse android.permission.WRITE_SECURE_SETTINGS
 ```
@@ -144,6 +156,8 @@ SD Maid will only use this if you have enabled the accessibility service at leas
 If you go into setup again and tell SD Maid to not use the accessibility service, then this automatic restart technique will not be used until you manually enable the accessibility service again.
 
 To remove this permission from SD Maid again, use this command:
+
+_You can also run this command using the [Web ADB Helper](https://d4rken.github.io/web-adb/)._
 
 ```bash
 adb shell pm revoke eu.darken.sdmse android.permission.WRITE_SECURE_SETTINGS
