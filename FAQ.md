@@ -71,3 +71,147 @@ There is currently no functional difference between the Google Play and the `FOS
 * If your device runs at least Android 8 (API 26): You could use SD Maid 2/SE.
 * If your device runs on Android 12 (API 32) or newer: Consider switching to SD Maid 2/SE.
 * If your device runs on Android 14 (API 34): You should use SD Maid 2/SE.
+
+---
+
+# Using SD Maid SE
+
+## What can I do for free and what requires the upgrade?
+
+All tools in SD Maid SE can **scan for free** — you can see exactly what would be cleaned before deciding to upgrade.
+
+**Free features:**
+- CorpseFinder: Scan and delete remnants of uninstalled apps
+- SystemCleaner: Scan and delete system junk using built-in filters
+- AppControl: View and manage installed apps
+- Analyzer: Analyze storage usage
+
+**Upgrade required for:**
+- AppCleaner: Deleting app caches and expendable files (scanning is free)
+- Deduplicator: Deleting duplicate files (scanning is free)
+- Analyzer: Deleting files from the storage analysis
+- Scheduler: Enabling scheduled automatic cleaning
+- Swiper: Unlimited files and sessions
+
+The upgrade is available as a **one-time purchase** or a **subscription** on Google Play. The FOSS version can be unlocked through a GitHub Sponsors donation.
+
+## Why does SD Maid SE need the Accessibility Service and how do I fix issues with it?
+
+SD Maid SE uses the Accessibility Service to automate cache cleaning. On modern Android, there is no API for apps to clear another app's cache directly. Instead, SD Maid SE navigates to each app's settings page and taps the "Clear Cache" button for you — this requires the Accessibility Service.
+
+**Common issues:**
+
+*"The Accessibility Service keeps turning off"*
+Some manufacturers (Xiaomi, Huawei, Samsung, OnePlus) aggressively restrict background services. You may need to:
+- Disable battery optimization for SD Maid SE
+- Lock the app in your recent apps list
+- Check your manufacturer's "App Management" or "Auto-start" settings
+
+*"I can't enable the Accessibility Service"*
+On some devices, the system blocks accessibility access for apps installed from sources it doesn't trust, or restricts it for security reasons. If you installed from Google Play and still can't enable it, try:
+- Restarting your device
+- Uninstalling and reinstalling SD Maid SE
+- Checking if your manufacturer's security app is blocking the permission
+
+Using **Shizuku** or **ADB** as an alternative access method avoids the Accessibility Service entirely and can resolve these issues. See the Shizuku FAQ entry below for more details.
+
+## What is Shizuku and why does SD Maid SE recommend it?
+
+[Shizuku](https://shizuku.rikka.app/) is a separate open-source app that lets other apps perform elevated operations without root access. It uses Android's built-in debugging interface (ADB) to grant these permissions.
+
+SD Maid SE can use Shizuku to clean app caches and access files more thoroughly than with the Accessibility Service alone. Using Shizuku is **optional** but recommended because it is:
+- **Faster**: No need to navigate the Settings UI per-app
+- **More reliable**: Avoids Accessibility Service issues on some devices
+- **More thorough**: Can access data that the Accessibility Service method can't reach
+
+**How to set it up:**
+1. Install [Shizuku from Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) or [GitHub](https://github.com/RikkaApps/Shizuku)
+2. Follow Shizuku's built-in instructions to start it (requires a one-time ADB command from a computer, or can be started wirelessly on Android 11+)
+3. Open SD Maid SE → Setup → Select "Use Shizuku"
+
+**Note:** Shizuku needs to be restarted after each device reboot unless you use the wireless debugging method on Android 11+.
+
+## Does SD Maid SE work on Android 16?
+
+Android 16 introduced changes to how apps can use the Accessibility Service and access storage, which can affect SD Maid SE's functionality.
+
+**Known issues on Android 16:**
+- Some devices block the Accessibility Service from being enabled for SD Maid SE
+- Cache cleaning via the Accessibility Service may not work or may be incomplete
+- Some manufacturers' Android 16 builds have additional restrictions
+
+**What you can do:**
+- Use **Shizuku** instead of the Accessibility Service — it is not affected by these restrictions
+- Make sure you are running the **latest version** of SD Maid SE, as compatibility fixes are released regularly
+- If you are on a beta/preview version of Android 16, expect instability — SD Maid SE targets stable releases
+
+SD Maid SE is actively maintained and Android 16 compatibility improvements are ongoing.
+
+## Why is SD Maid SE slower than SD Maid 1?
+
+There are several reasons SD Maid SE is slower:
+
+**1. Cache clearing method changed**
+SD Maid 1 could use a hidden system API to wipe all app caches in a single call. Google removed access to this API in newer Android versions. SD Maid SE now has to use alternative methods (Accessibility Service, Shizuku, or root) which are inherently slower.
+
+**2. Broader compatibility**
+SD Maid SE is designed to work across many Android versions and storage access models. This extra compatibility layer adds overhead. SD Maid 1 was hyper-optimized for specific scenarios, but that optimization broke down as Android introduced changes.
+
+**3. More thorough scanning**
+SD Maid SE scans more thoroughly than SD Maid 1, which means it finds more to clean but takes longer to do so.
+
+**Speeding things up:**
+- **Shizuku / ADB**: Significantly faster than the Accessibility Service — can clear caches directly without navigating the UI
+- **Root**: Fastest method — direct file system access
+
+## How do I cancel my subscription or get a refund?
+
+SD Maid SE subscriptions are managed through **Google Play**, not through the app itself. Uninstalling SD Maid SE does **not** cancel your subscription.
+
+**To cancel your subscription:**
+1. Open the Google Play Store app
+2. Tap your profile icon → Payments & subscriptions → Subscriptions
+3. Find SD Maid 2/SE and tap "Cancel subscription"
+
+**To request a refund:**
+- Visit [Google Play's refund page](https://play.google.com/store/account/orderhistory) within 48 hours of purchase for automatic refunds
+- For older purchases, contact Google Play support through the Play Store
+
+**Note:** SD Maid SE also offers a **one-time purchase** option if you prefer not to manage a recurring subscription.
+
+## Can SD Maid SE delete important files?
+
+SD Maid SE is designed to only target expendable data — caches, temporary files, and remnants of uninstalled apps. It does **not** delete personal files like photos, music, or documents unless you explicitly tell it to (e.g., through the Analyzer's file browser or custom SystemCleaner filters).
+
+Before any deletion, SD Maid SE shows you exactly what will be removed, so you can review and deselect items.
+
+**If you want to protect specific files or folders:**
+- Long-press an item in the scan results and choose "Exclude"
+- Or go to Settings → Exclusions to manually add paths
+
+Exclusions persist across scans and prevent SD Maid SE from ever touching those files.
+
+**Tip:** If you're unsure, run a scan first without deleting anything. Review the results to understand what SD Maid SE considers expendable on your device.
+
+## The Scheduler doesn't run automatically
+
+The Scheduler requires specific conditions to work reliably:
+
+**1. Upgrade required**
+Enabling schedules is a Pro feature. The free version lets you create schedules but not activate them.
+
+**2. Accessibility Service or Shizuku must be active**
+If your schedule includes AppCleaner, the Accessibility Service (or Shizuku) needs to be running when the schedule triggers. If the system killed the service in the background, the scheduled cleaning will fail.
+
+**3. Battery optimization**
+Many manufacturers aggressively kill background apps. To prevent this:
+- Disable battery optimization for SD Maid SE
+- On Xiaomi/MIUI: Enable "Auto-start" and lock the app in recents
+- On Huawei/EMUI: Add SD Maid SE to "Protected apps"
+- On Samsung: Exclude from "Sleeping apps" and "Deep sleeping apps"
+- On OnePlus: Disable "Smart battery optimization" for SD Maid SE
+
+For manufacturer-specific guidance, see [dontkillmyapp.com](https://dontkillmyapp.com/).
+
+**4. Automation consent**
+The first time SD Maid SE runs an automated task, it needs your consent for automation. If you haven't granted this, scheduled runs will be skipped.
