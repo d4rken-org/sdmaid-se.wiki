@@ -193,6 +193,28 @@ Exclusions persist across scans and prevent SD Maid SE from ever touching those 
 
 **Tip:** If you're unsure, run a scan first without deleting anything. Review the results to understand what SD Maid SE considers expendable on your device.
 
+## My antivirus says SD Maid SE is malicious or contains a virus
+
+This is a **false positive**. If you check SD Maid SE on [VirusTotal](https://www.virustotal.com/), you will see that the vast majority of antivirus engines (typically 65+ out of 67) report it as clean. Only one or two engines may flag it with a generic heuristic label like "Evo-gen [Trj]".
+
+**Why does this happen?**
+
+SD Maid SE requires permissions that are unusual for a normal app — most notably the Accessibility Service and broad storage access. Some antivirus engines use heuristic detection that flags any app requesting these permissions as suspicious, regardless of what the app actually does. These permissions are essential for SD Maid SE to function (e.g., automating cache cleaning, scanning storage).
+
+**What should you do?**
+
+Report it as a false positive within your antivirus app. Most antivirus apps have an option to flag a detection as incorrect. This helps improve their detection accuracy for all users.
+
+**Can you trust SD Maid SE?**
+
+SD Maid SE has a fully [open-source FOSS build](https://github.com/d4rken-org/sdmaid-se) with [reproducible builds](https://f-droid.org/en/docs/Reproducible_Builds/). Anyone can audit the source code and independently verify that the published APK matches the source. There is nothing hidden.
+
+**A note on antivirus apps and Android**
+
+Android's built-in security model already provides strong protection through app sandboxing, the permission system, and Google Play Protect. Third-party antivirus apps on Android have limited effectiveness because they run in the same sandbox as every other app — they cannot deeply inspect other apps the way a desktop antivirus can. False positives from legitimate apps that use advanced permissions are a common side effect of this limitation.
+
+If you are still unsure or have concerns, feel free to reach out via email at **support@darken.eu**.
+
 ## The Scheduler doesn't run automatically
 
 The Scheduler requires specific conditions to work reliably:
