@@ -165,6 +165,17 @@ adb shell pm revoke eu.darken.sdmse android.permission.WRITE_SECURE_SETTINGS
 
 If you are getting `Operation not allowed: java.lang.SecurityException`, [see here](https://stackoverflow.com/questions/52079343). Some devices restrict ADB permission. See if there is an extra setting (e.g. `Disable Permission Monitoring`) in the developer settings that needs to be toggled, after using the command, you can disable it again.
 
+#### ACS: Advanced Protection
+
+On Android 17 and newer, Google's [**Advanced Protection**](https://developer.android.com/privacy-and-security/advanced-protection-mode) mode blocks apps that aren't dedicated accessibility tools (screen readers, switch access, etc.) from using the accessibility service. SD Maid is a maintenance/cleaning tool, so while Advanced Protection is enabled its accessibility service **cannot** be enabled — Android rejects the service at the system level, even if you try to grant it through root or ADB/Shizuku.
+
+SD Maid cannot exempt itself from this: Only apps Google classifies as accessibility tools are eligible, and cleaners are explicitly excluded.
+
+You have two options:
+
+- **Use root or Shizuku (ADB)** When root or Shizuku is set up, SD Maid's AppCleaner clears app caches through a direct system call and does **not** need the accessibility service. With **root** this also covers cleaning individual selected apps. With **Shizuku/ADB** a full "clean all apps" run works without the accessibility service, but clearing the cache of *specific* selected apps still relies on it. Set this up under SD Maid's Setup → [Root access](Setup#root-access) or ADB/Shizuku.
+- **Turn Advanced Protection off** if you specifically want accessibility-based cleaning. It's under `Settings → Security & privacy → Advanced Protection` (the exact path varies by device). Turning it back on later will disable the accessibility service again.
+
 #### ACS: AppOps Restrictions
 
 Android 13+ may apply additional restrictions to apps that have been side-loaded. So if SD Maid is not installed from a known (to Google) source like Google Play or other app stores, then you from may not be able to directly grant some permissions to SD Maid, e.g. start an accessibility service.
