@@ -102,6 +102,22 @@ This permission exists since [Android 11](https://developer.android.com/training
 
 [<img src="https://github.com/d4rken-org/sdmaid-se/assets/1439229/509981f4-134b-4f10-8703-62c59adafdbb" width="100">](https://github.com/d4rken-org/sdmaid-se/assets/1439229/509981f4-134b-4f10-8703-62c59adafdbb)
 
+### Invalid app list
+
+On some devices the "App list" permission (`QUERY_ALL_PACKAGES` / `GET_INSTALLED_APPS`) is granted, but the system still returns an **incomplete list of installed apps** — for example a list that is missing core system packages like `android`. When SD Maid detects this it shows an **"Invalid app list"** warning and a **"Possible device limitation"** note in the setup card instead of continuing.
+
+SD Maid stops here on purpose: if it can't see the full list of installed apps, it can't reliably tell which files belong to an app that is still installed. Continuing anyway could mean deleting data that belongs to an app SD Maid simply couldn't see, so app-related features stay disabled until a complete list is available.
+
+**What you can try:**
+
+* Open your system settings and make sure SD Maid is allowed the "App list" permission. On some manufacturers this toggle has a different name (e.g. "Query all packages") or lives inside a separate "Privacy" or "Permission manager" screen.
+* Check whether a built-in battery saver, privacy guard or "app hiding" feature is filtering the list of apps SD Maid can see, and exclude SD Maid from it.
+* Reboot the device and reopen SD Maid so the permission state is re-evaluated.
+
+If the "App list" permission is already allowed and the list is still reported as invalid, this is usually a **device limitation** rather than something you can fix: some systems (for example HarmonyOS, or heavily modified Android builds) never hand a complete app list to third-party apps. See [#2441](https://github.com/d4rken-org/sdmaid-se/issues/2441) for an example.
+
+In that case the app-related tools ([CorpseFinder](https://github.com/d4rken-org/sdmaid-se/wiki/CorpseFinder), [AppCleaner](https://github.com/d4rken-org/sdmaid-se/wiki/AppCleaner), [AppControl](https://github.com/d4rken-org/sdmaid-se/wiki/AppControl)) stay disabled to protect your data, but the [StorageAnalyzer](https://github.com/d4rken-org/sdmaid-se/wiki/StorageAnalyzer) still works: it shows how much space your storage is using, just with reduced detail — folder sizes are shown read-only and can't be attributed to individual apps.
+
 ## Accessibility Service
 The accessibility service allows SD Maid to interact with your device like a human, i.e. viewing the screen and pressing buttons. SD Maid can use it to automate tedious actions like pressing "Clear cache" on hundreds of apps. The accessibility service is a service that the app itself can not launch, it must be launched by the system, because this type of service grants an app additional access to your device.
 
