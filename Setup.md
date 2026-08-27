@@ -233,7 +233,12 @@ Shizuku is a special app that you can install and set up that can be used to gra
 
 It's similar to root, but not the same. The permissions are slightly less powerful, but the modification is not permanent and doesn't require you to unlock your bootloader.
 
-The user manual to set up [Shizuku can be found here](https://shizuku.rikka.app/guide/setup/).
+There are two builds of Shizuku:
+
+* [thedjchi's fork](https://github.com/thedjchi/Shizuku) ([setup guide](https://github.com/thedjchi/Shizuku/wiki/setup)) is the one I recommend. It's actively maintained and is reported to work on devices where the original [never connects](#shizuku-never-connects).
+* [The original by RikkaApps](https://shizuku.rikka.app/guide/setup/) still works fine on most devices.
+
+They can't be installed at the same time. If you're setting up for the first time, use the fork. If the original already works for you, there's no need to switch.
 
 After you have set up Shizuku:
 
@@ -246,4 +251,19 @@ Setting up Shizuku, if you already have granted SD Maid Root access doesn't enab
 
 ### Shizuku: Troubleshooting
 
-You can check SD Maid's Shizuku status by going to `Settings > Setup` and viewing the Shizuku setup card. It should say `Shizuku link is ready`. If it says `Waiting for link with Shizuku` check that the Shizuku app itself is working, it might need to be set up again.
+You can check SD Maid's Shizuku status by going to `Settings > Setup` and viewing the Shizuku setup card. It should say `Shizuku link is ready`.
+
+#### Shizuku never connects
+
+The card says `Waiting for link with Shizuku` (SD Maid 2.0.3 and older) or `Shizuku link failed` (2.0.4 and newer).
+
+Open the Shizuku app. If it says it's running and SD Maid is in its authorized list, Shizuku is set up fine and setting it up again won't help. What's failing is Shizuku's helper service: it dies on startup before it can report back, and SD Maid gives up after about 15 seconds. `Retry` runs the same check and fails the same way.
+
+This is a Shizuku bug ([RikkaApps/Shizuku#1198](https://github.com/RikkaApps/Shizuku/issues/1198)), not an SD Maid one, and it breaks any app that uses Shizuku's helper service. It affects MediaTek devices, and devices running HyperOS or MIUI.
+
+[thedjchi's fork](https://github.com/thedjchi/Shizuku) is reported to fix it. To switch:
+
+* Uninstall the original first, they can't coexist
+* Un-pair it from wireless debugging if you used that
+* Install the fork from its [releases](https://github.com/thedjchi/Shizuku/releases) and follow its [setup guide](https://github.com/thedjchi/Shizuku/wiki/setup)
+* Re-grant Shizuku permission to SD Maid and anything else that used it
