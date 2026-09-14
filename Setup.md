@@ -127,6 +127,7 @@ The service may stop running and require you to enable it again in various circu
 * You update the app.
 * The app crashes. If this happens you should report this as a bug. If this happens too often you may not be able to restart it by turning it off/on again until the device is rebooted.
 * The system kills the app due to overly aggressive "battery optimizations" (also see https://dontkillmyapp.com/)
+* The manufacturer's own security app switches it off (see [Blocked by Phone Manager](#acs-blocked-by-phone-manager-oneplus-oppo-realme))
 
 #### ACS: Service is disabled
 
@@ -142,6 +143,14 @@ Try to disable battery optimisations and on MIUI ROMs there is an extra setting 
 You can also consider granting additional permission that [allow SD Maid to restart the service automatically](#acs-automatic-service-restart).
 
 [<img src="https://github.com/d4rken-org/sdmaid-se/assets/1439229/3cb6d064-20fd-4608-9812-839b60e2c793" width="100">](https://github.com/d4rken-org/sdmaid-se/assets/1439229/3cb6d064-20fd-4608-9812-839b60e2c793)
+
+#### ACS: Blocked by Phone Manager (OnePlus, OPPO, Realme)
+
+On OxygenOS and ColorOS the preinstalled "Phone Manager" app can switch the accessibility service off on its own, typically within a second of a clean-up finishing. Android's accessibility toggle is genuinely off afterwards, so it looks like SD Maid stopped working mid-run.
+
+Turn the feature off under `Phone Manager>Utilities>Block suspicious app activities`.
+
+That same screen keeps a list of what it blocked. Entries labelled "Abnormal device control" with timestamps matching clean-ups you ran confirm this is the cause. The "Blocking alerts" switch next to it only controls whether you get notified, so with alerts off this happens silently.
 
 #### ACS: Enable via ADB
 
