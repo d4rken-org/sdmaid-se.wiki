@@ -1,72 +1,55 @@
 # App Cleaner
 
-The AppCleaner tool is an app aware tool that finds "expendable" files. A file is considered expendable if it can be deleted without adverse effect and is either not necessary, or will be recreated if needed. Most types of files in a "cache" fall under this definition.
+This page moved to **[sdmse.darken.eu/appcleaner](https://sdmse.darken.eu/appcleaner)**.
 
 ## Settings
 
+Moved to [sdmse.darken.eu/appcleaner#settings](https://sdmse.darken.eu/appcleaner#settings).
+
 ### Include system apps
 
-This setting will include system apps in the results. This is not enabled by default as some system apps (depending on the ROM) react adverse to their cache being cleared. Some system apps also don't have a "Clear cache" button which can cause SD Maid to get stuck when clearing cache via accessibility service.
+Moved to [sdmse.darken.eu/appcleaner#include-system-apps](https://sdmse.darken.eu/appcleaner#include-system-apps).
 
 ### Include other users
 
-Requires root. If enabled, SD Maid will search other user folders in addition to the user which is currently running SD Maid.
+Moved to [sdmse.darken.eu/appcleaner#include-other-users](https://sdmse.darken.eu/appcleaner#include-other-users).
 
 ### Include running apps
 
-Whether to include running apps or not.
+Moved to [sdmse.darken.eu/appcleaner#include-running-apps](https://sdmse.darken.eu/appcleaner#include-running-apps).
 
 ### Minimum size
 
-How large does an apps cache have to be to be listed. Specifing a minimum size is a good compromise of utility and speed. Clearing an apps cache if it is only a few KB in size has usually no beneficial effects. This applies to the total amount of cache found for an app (considering all active filters)
+Moved to [sdmse.darken.eu/appcleaner#minimum-size](https://sdmse.darken.eu/appcleaner#minimum-size).
 
 ### Minimum age
 
-Can be used to only delete old cache files. Is applied to each file or folder in the results.
+Moved to [sdmse.darken.eu/appcleaner#minimum-age](https://sdmse.darken.eu/appcleaner#minimum-age).
 
 ### Include inaccessible caches
 
-Depending on the permission available to SD Maid, some files may not be directly accessible. Commonly this refers to private default app cache (e.g. `/data/data/eu.darken.sdmse/cache`). If this setting is enabled, SD Maid will try an accessibility service to navigate to the system settings and press the `Clear cache` button for the target app.
+Moved to [sdmse.darken.eu/appcleaner#include-inaccessible-caches](https://sdmse.darken.eu/appcleaner#include-inaccessible-caches).
 
 ### Filter
 
-You can enable/disable different filters to influence what results the AppCleaner tool will turn up.
+Moved to [sdmse.darken.eu/appcleaner#filter](https://sdmse.darken.eu/appcleaner#filter).
 
 #### Common filters
 
-Common filters target various file types across all apps.
+Moved to [sdmse.darken.eu/appcleaner#common-filters](https://sdmse.darken.eu/appcleaner#common-filters).
 
 #### Specific filters
 
-Specific filters target specific apps, e.g. WhatsApp or Telegram.
+Moved to [sdmse.darken.eu/appcleaner#specific-filters](https://sdmse.darken.eu/appcleaner#specific-filters).
 
 ## Troubleshooting
+
+Moved to [sdmse.darken.eu/appcleaner#troubleshooting](https://sdmse.darken.eu/appcleaner#troubleshooting).
+
 ### `com.miui.securitycenter`
+
+Moved to [sdmse.darken.eu/appcleaner#commiuisecuritycenter](https://sdmse.darken.eu/appcleaner#commiuisecuritycenter).
+
 #### Missing `GET_USAGE_STATS` permission
 
-MIUI and HyperOS use an extra app called "Security" or "Security Center" (packagename: `com.miui.securitycenter`) to show the system details for an app. The normal flow of actions, to clear an apps cache is: Click `Clear data`, Select `Clear cache`, Confirm action.
-
-If the 'Clear data' button is greyed out for all apps, and can't be clicked, then the "Security Center" app is missing the permission `GET_USAGE_STATS`. Normally this should be granted by default. It's unclear how this happens, but the solution is to re-grant that permission.
-
-Go to: `System Settings` > `Security and privacy` > `More security and privacy` > `Special permissions` > `Usage access` > Find the `Security` app > Grant the permission
-
-Alternatively, if you have ADB access or greater, run the command `pm grant com.miui.securitycenter android.permission.PACKAGE_USAGE_STATS`
-
-<a href="https://github.com/user-attachments/assets/df7637fa-3fb5-4efe-883e-16eea11be3e2">
-  <img src="https://github.com/user-attachments/assets/df7637fa-3fb5-4efe-883e-16eea11be3e2" width="100px">
-</a>
-<a href="https://github.com/user-attachments/assets/fdbdd01a-6398-4719-a0ea-a444d53e0cc8">
-  <img src="https://github.com/user-attachments/assets/fdbdd01a-6398-4719-a0ea-a444d53e0cc8" width="100px">
-</a>
-<a href="https://github.com/user-attachments/assets/fe04895c-ba35-4a2a-9612-92818cd7e53a">
-  <img src="https://github.com/user-attachments/assets/fe04895c-ba35-4a2a-9612-92818cd7e53a" width="100px">
-</a>
-<a href="https://github.com/user-attachments/assets/4d5cbb0f-110b-4344-b363-31856f57106e">
-  <img src="https://github.com/user-attachments/assets/4d5cbb0f-110b-4344-b363-31856f57106e" width="100px">
-</a>
-<a href="https://github.com/user-attachments/assets/62c4b3fe-ceca-4dc6-9727-a99f580c5aea">
-  <img src="https://github.com/user-attachments/assets/62c4b3fe-ceca-4dc6-9727-a99f580c5aea" width="100px">
-</a>
-<a href="https://github.com/user-attachments/assets/86b0625e-275d-4140-a392-52693bf2f187">
-  <img src="https://github.com/user-attachments/assets/86b0625e-275d-4140-a392-52693bf2f187" width="100px">
-</a>
+Moved to [sdmse.darken.eu/appcleaner#missing-get_usage_stats-permission](https://sdmse.darken.eu/appcleaner#missing-get_usage_stats-permission).
